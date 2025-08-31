@@ -60,7 +60,7 @@ public:
    virtual void setName(std::string inName);
 
    std::shared_ptr<EventHandler> makeCopy() const;
-   virtual std::shared_ptr<EventHandler> cloneImplementation() const;
+   virtual EventHandler *cloneImplementation() const;
 
 protected:
    std::string m_Name;

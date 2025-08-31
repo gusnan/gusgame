@@ -195,16 +195,16 @@ void EventHandler::setName(std::string inName)
  */
 std::shared_ptr<EventHandler> EventHandler::makeCopy() const
 {
-   return cloneImplementation();
+   return std::shared_ptr<EventHandler>(cloneImplementation());
 }
 
 
 /**
  *
  */
-std::shared_ptr<EventHandler> EventHandler::cloneImplementation() const
+EventHandler *EventHandler::cloneImplementation() const
 {
-   return std::shared_ptr<EventHandler >(new EventHandler(*this));
+   return new EventHandler(*this);
 }
 
 // end of namespace
