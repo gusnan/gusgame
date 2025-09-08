@@ -286,6 +286,26 @@ public:
       return result;
    }
 
+
+   /**
+    *
+    */
+   Rect getRectCenterOf(const Vector2d &inSize)
+   {
+      Rect result;
+
+      int width = inSize.x;
+      int height = inSize.y;
+
+      Vector2d position = getCenter();
+
+      position.x -= width / 2;
+      position.y -= height / 2;
+
+      return Rect(position, inSize);
+
+   }
+
    /**
     *
     */
