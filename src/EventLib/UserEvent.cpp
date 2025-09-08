@@ -84,6 +84,7 @@ UserEvent::UserEvent(ALLEGRO_EVENT ev) : m_UserEventNumber(), userEvent() /*m_Ev
    userEvent.user.data1 = ev.user.data1;
    userEvent.user.data2 = ev.user.data2;
 
+   al_unref_user_event(&ev.user);
 }
 
 

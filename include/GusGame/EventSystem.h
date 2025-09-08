@@ -67,6 +67,7 @@ namespace EventSystem
 
    extern bool inEventLoop;
 
+   extern char *eventStringBuffer;
 };
 
 // end of namespace

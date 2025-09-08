@@ -83,6 +83,8 @@ std::list<EventHandlerPtr> *EventSystem::handlersToRemove = nullptr;
 // in that case, but instead do it after the loop.
 bool EventSystem::inEventLoop = false;
 
+char *EventSystem::eventStringBuffer = nullptr;
+
 /**
  *
  */
@@ -123,6 +125,8 @@ void EventSystem::initEventSystem()
    handlersToRemove->clear();
 
    inEventLoop = false;
+
+   eventStringBuffer = (char*)calloc(100, sizeof(char));
 }
 
 
@@ -151,6 +155,11 @@ void EventSystem::doneEventSystem()
    }
 
    if (listDelayedEvents) {
+
+     for (auto iter = listDelayedEvents->begin(); iter != listDelayedEvents->end(); ) {
+         iter = listDelayedEvents->erase(iter);
+      }
+
       listDelayedEvents->clear();
       delete listDelayedEvents;
       listDelayedEvents = 0;
@@ -161,6 +170,8 @@ void EventSystem::doneEventSystem()
       delete handlersToRemove;
       handlersToRemove = 0;
    }
+
+   free(eventStringBuffer);
 }
 
 
@@ -386,15 +397,16 @@ void EventSystem::handleEvents()
 
       std::shared_ptr<UserEvent> current_event = (*iter);
 
-      char *temp = (char*)calloc(100, sizeof(char));
+      // char *temp = (char*)calloc(100, sizeof(char));
+      //char temp[100];
 
-      sprintf(temp, "%s", ((current_event->getEventString()).c_str()));
+      sprintf(eventStringBuffer, "%s", ((current_event->getEventString()).c_str()));
 
       userEvent.user.type = SIMPLE_USER_EVENT_TYPE;
       userEvent.user.data1 = current_event->getUserEventNumber();
-      userEvent.user.data2 = (intptr_t)(temp);
+      userEvent.user.data2 = (intptr_t)(eventStringBuffer);
 
-      if (!al_emit_user_event(&EventSystem::userEventSource, &userEvent, event_destructor)) {
+      if (!al_emit_user_event(&EventSystem::userEventSource, &userEvent, NULL/*event_destructor*/)) {
          std::cout << "al_emit_user_event FAILED!" << std::endl;
       }
 
