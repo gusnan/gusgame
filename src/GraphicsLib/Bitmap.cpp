@@ -256,6 +256,9 @@ void Bitmap::blitFlipped(const Vector2d &position, FlipDirection inFlags, float 
       case  FlipVertical:
          al_flags = ALLEGRO_FLIP_VERTICAL;
          break;
+      case FlipHorAndVer:
+         al_flags = ALLEGRO_FLIP_HORIZONTAL & ALLEGRO_FLIP_VERTICAL;
+         break;
       };
 
       // al_draw_bitmap(m_AllegroBitmap, (float)position.x, (float)position.y, al_flags);
@@ -399,6 +402,8 @@ void Bitmap::blit(const Rect &sourceRect, const Vector2d &position, FlipDirectio
       case  FlipVertical:
          al_flags = ALLEGRO_FLIP_VERTICAL;
          break;
+      case FlipHorAndVer:
+         al_flags = ALLEGRO_FLIP_HORIZONTAL & ALLEGRO_FLIP_VERTICAL;
       };
 
       // Rect rect(Vector2d(rpx, rpy), Vector2d(rxs, rys));

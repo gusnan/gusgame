@@ -39,7 +39,8 @@ namespace GraphicsLib
 enum FlipDirection {
    FlipNone,
    FlipHorizontal,
-   FlipVertical
+   FlipVertical,
+   FlipHorAndVer
 };
 
 /**
