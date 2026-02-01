@@ -420,13 +420,13 @@ void Bitmap::blit(const Rect &sourceRect, const Vector2d &position, FlipDirectio
 void Bitmap::blit(const Rect &sourceRect, const Rect &targetRect, float opacity)
 {
    if (m_AllegroBitmap) {
-      
+
       int spx = sourceRect.position.x;
       int spy = sourceRect.position.y;
 
       float sxs = sourceRect.size.x;
       float sys = sourceRect.size.y;
-      
+
       float multiX = GraphicsHandler::instance().getZoomX();
       float multiY = GraphicsHandler::instance().getZoomY();
 
