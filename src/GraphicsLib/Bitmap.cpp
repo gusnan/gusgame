@@ -451,6 +451,56 @@ void Bitmap::blit(const Rect &sourceRect, const Rect &targetRect, float opacity)
 }
 
 
+/**
+ *
+ */
+void Bitmap::blit(const Rect &sourceRect, const Rect &targetRect, FlipDirection inFlip, float opacity)
+{
+   if (m_AllegroBitmap) {
+
+      int spx = sourceRect.position.x;
+      int spy = sourceRect.position.y;
+
+      float sxs = sourceRect.size.x;
+      float sys = sourceRect.size.y;
+
+      float multiX = GraphicsHandler::instance().getZoomX();
+      float multiY = GraphicsHandler::instance().getZoomY();
+
+      std::shared_ptr<Bitmap> target = GraphicsHandler::instance().getTargetBitmap();
+
+      if ((target) || (m_NoResize)) {
+         multiX = 1.0f;
+         multiY = 1.0f;
+      }
+
+      float txs = (float)((float)targetRect.size.x * (float)multiX);
+      float tys = (float)((float)targetRect.size.y * (float)multiY);
+
+      float tpx = (float)((float)targetRect.position.x * (float)multiX);
+      float tpy = (float)((float)targetRect.position.y * (float)multiY);
+
+      int al_flags = 0;
+        switch(inFlip) {
+      case FlipNone:
+         al_flags = 0;
+         break;
+      case FlipHorizontal:
+         al_flags = ALLEGRO_FLIP_HORIZONTAL;
+         break;
+      case  FlipVertical:
+         al_flags = ALLEGRO_FLIP_VERTICAL;
+         break;
+      case FlipHorAndVer:
+         al_flags = ALLEGRO_FLIP_HORIZONTAL & ALLEGRO_FLIP_VERTICAL;
+      };
+
+      al_draw_scaled_bitmap(m_AllegroBitmap, spx, spy, sxs, sys, tpx, tpy,
+            txs, tys, al_flags);
+   }
+}
+
+
 
 /**
  *
